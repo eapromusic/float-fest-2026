@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Float Fest 2026 — Band Load-In & Day-Of Info</title>
+<style>
+  :root {
+    --bg: #2a3528;
+    --bg-dark: #1a1a1a;
+    --crew-a: #70AD47;
+    --crew-b: #ED7D31;
+    --crew-c: #C00000;
+    --park-color: #5B9BD5;
+    --neutral: #888;
+    --text: #f0ede5;
+    --accent: #FFD966;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    margin: 0;
+    padding: 24px;
+    background: var(--bg-dark);
+    color: var(--text);
+    line-height: 1.5;
+  }
+  .wrap { max-width: 1100px; margin: 0 auto; }
+  h1 { margin: 0 0 4px; font-size: 28px; color: #fff; letter-spacing: 0.2px; }
+  .subtitle { color: #999; font-size: 14px; margin-bottom: 6px; }
+  .date { color: var(--accent); font-weight: 700; font-size: 15px; margin-bottom: 22px; }
+
+  .callout {
+    background: rgba(255, 217, 102, 0.08);
+    border-left: 4px solid var(--accent);
+    padding: 14px 18px;
+    border-radius: 4px;
+    margin-bottom: 24px;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  .callout strong { color: var(--accent); }
+
+  section { margin-bottom: 32px; }
+  h2 {
+    font-size: 28px;
+    color: #fff;
+    margin: 0 0 6px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #333;
+    line-height: 1.25;
+  }
+  h2 .pip {
+    display: inline-block;
+    width: 16px; height: 16px;
+    border-radius: 50%;
+    vertical-align: middle;
+    margin-right: 10px;
+    border: 2px solid #fff;
+  }
+  h2.river .pip { background: var(--crew-a); }
+  h2.park .pip { background: var(--park-color); }
+  .section-sub { color: #aaa; font-size: 13px; margin: 4px 0 14px; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    margin-bottom: 8px;
+  }
+  th, td {
+    text-align: left;
+    padding: 8px 10px;
+    border-bottom: 1px solid #2e2e2e;
+    vertical-align: top;
+  }
+  th {
+    background: #222;
+    color: #ccc;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    font-weight: 700;
+    border-bottom: 2px solid #444;
+  }
+  td.band { color: #fff; font-weight: 600; }
+  td.loadin {
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 14px;
+    white-space: nowrap;
+  }
+  td.set { color: #fff; white-space: nowrap; }
+  td.dur { color: #bbb; white-space: nowrap; }
+  td.addr a { color: #87CEEB; text-decoration: none; }
+  td.addr a:hover { text-decoration: underline; }
+  td.crew {
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+  }
+  td.crew.a { color: var(--crew-a); }
+  td.crew.b { color: var(--crew-b); }
+  td.crew.c { color: var(--crew-c); }
+  td.crew.park { color: var(--park-color); }
+  tr.headliner td { background: rgba(192,0,0,0.10); }
+  tr.first-band td { background: rgba(112,173,71,0.10); }
+
+  .grid-two {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+    margin-bottom: 20px;
+  }
+  .card {
+    background: #232323;
+    border-radius: 8px;
+    padding: 16px 18px;
+    border-top: 4px solid #555;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+  .card.provided { border-top-color: var(--crew-a); }
+  .card.byo { border-top-color: var(--crew-b); }
+  .card h3 {
+    margin: 0 0 8px;
+    font-size: 14px;
+    color: #fff;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+  }
+  .card ul { margin: 0; padding-left: 18px; }
+  .card li { margin-bottom: 4px; }
+
+  .map-link {
+    display: inline-block;
+    margin-top: 14px;
+    padding: 9px 14px;
+    background: #1f3d2a;
+    color: #fff;
+    border: 1px solid #3a6e50;
+    border-radius: 6px;
+    font-size: 13px;
+    text-decoration: none;
+  }
+  .map-link:hover { background: #2a5239; }
+
+  footer {
+    margin-top: 32px;
+    padding-top: 16px;
+    border-top: 1px solid #333;
+    color: #888;
+    font-size: 12px;
+  }
+
+  @media (max-width: 700px) {
+    body { padding: 14px; font-size: 14px; }
+    h1 { font-size: 22px; }
+    h2 { font-size: 22px; padding-bottom: 6px; }
+    h2 .pip { width: 13px; height: 13px; margin-right: 8px; }
+    .grid-two { grid-template-columns: 1fr; gap: 14px; }
+
+    /* Tables collapse to stacked cards per row */
+    table { font-size: 14px; }
+    table thead { display: none; }
+    table, table tbody, table tbody tr, table tbody td { display: block; width: 100%; }
+    table tbody tr {
+      background: #232323;
+      padding: 14px 14px 10px;
+      border: 1px solid #333;
+      border-radius: 8px;
+      margin-bottom: 12px;
+    }
+    table tbody tr.headliner { background: rgba(192,0,0,0.10); border-color: #5a1818; }
+    table tbody tr.first-band { background: rgba(112,173,71,0.10); border-color: #2e5320; }
+    table tbody td {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      padding: 5px 0;
+      border: none;
+      text-align: right;
+      font-size: 14px;
+    }
+    table tbody td::before {
+      content: attr(data-label);
+      color: #999;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      font-weight: 700;
+      flex-shrink: 0;
+      text-align: left;
+      min-width: 84px;
+    }
+    /* Band name = card title, full width, no label */
+    table tbody td:first-child {
+      display: block;
+      text-align: left;
+      font-size: 17px;
+      padding: 0 0 8px;
+      margin-bottom: 6px;
+      border-bottom: 1px solid #3a3a3a;
+      color: #fff;
+      font-weight: 700;
+    }
+    table tbody td:first-child::before { display: none; }
+    /* Load-in stays prominent */
+    table tbody td.loadin { font-size: 17px; }
+    /* Crew chip aligns clean on right */
+    table tbody td.crew { font-size: 13px; }
+  }
+
+  @media print {
+    @page { size: letter portrait; margin: 0.45in; }
+    body { background: #fff !important; color: #000 !important; padding: 0; }
+    h1, h2, .card h3 { color: #000 !important; }
+    .subtitle, .date, .section-sub, td.dur { color: #555 !important; }
+    .callout {
+      background: #fff8d8 !important;
+      border-left-color: #c89200 !important;
+      color: #000;
+    }
+    .callout strong { color: #aa6f00 !important; }
+    h2 { border-bottom-color: #999; }
+    th { background: #eee !important; color: #000 !important; border-bottom-color: #888; }
+    th, td { border-bottom-color: #ccc; }
+    td.band, td.set { color: #000 !important; }
+    td.loadin { color: #b06d00 !important; }
+    td.addr a { color: #1144aa !important; }
+    .card { background: #f7f7f7 !important; border: 1px solid #ddd; }
+    tr.headliner td { background: #fbe9e9 !important; }
+    tr.first-band td { background: #ebf5e1 !important; }
+    .map-link { background: #f0f0f0 !important; color: #000 !important; border-color: #999; }
+    footer { color: #555 !important; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1>Float Fest 2026 — Band Load-In &amp; Day-Of Info</h1>
+  <div class="date">SATURDAY, JUNE 27, 2026 · GOSHEN, IN</div>
+
+  <div class="callout">
+    Our sound crews are leapfrogging between stages all day, so they may not
+    arrive at your yard right on time. <strong>Please load in and start the
+    setup.</strong> While waiting, be flexible with our crews once they arrive
+    if we need to move things around a little bit. We much appreciate how great
+    bands have been to work with on this event in the past.
+  </div>
+
+  <section>
+    <h2 class="river"><span class="pip"></span>River Stages — load-in is 90 min before your set</h2>
+    <div class="section-sub">Each band plays one stage. Audience kayaks downriver between yards.</div>
+    <table>
+      <thead>
+        <tr>
+          <th>Band</th>
+          <th>Stage</th>
+          <th>Load-In</th>
+          <th>Set Start</th>
+          <th>Set Length</th>
+          <th>Address</th>
+          <th>Crew Ch.</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="first-band">
+          <td class="band">Clara Wilson</td>
+          <td>1</td>
+          <td class="loadin">12:30 PM</td>
+          <td class="set">2:00 PM</td>
+          <td class="dur">40 min</td>
+          <td class="addr"><a target="_blank" href="https://www.google.com/maps/place/605+Gra-Roy+Dr,+Goshen,+IN+46526">605 Gra-Roy Dr ↗</a><br><span style="color:#888">Bethany Swope &amp; Marshall King</span></td>
+          <td class="crew a">CH 1 · CREW A</td>
+        </tr>
+        <tr>
+          <td class="band">Bee! the Band</td>
+          <td>2</td>
+          <td class="loadin">1:20 PM</td>
+          <td class="set">2:50 PM</td>
+          <td class="dur">40 min</td>
+          <td class="addr"><a target="_blank" href="https://www.google.com/maps/place/417+Gra-Roy+Dr,+Goshen,+IN+46526">417 Gra-Roy Dr ↗</a><br><span style="color:#888">Beverly Lapp &amp; Dale Klassen</span></td>
+          <td class="crew b">CH 2 · CREW B</td>
+        </tr>
+        <tr>
+          <td class="band">Jagalchi</td>
+          <td>3</td>
+          <td class="loadin">2:15 PM</td>
+          <td class="set">3:45 PM</td>
+          <td class="dur">40 min</td>
+          <td class="addr"><a target="_blank" href="https://www.google.com/maps/place/1419+Wilson+Ave,+Goshen,+IN+46526">1419 Wilson Ave ↗</a><br><span style="color:#888">Steph Miller</span></td>
+          <td class="crew c">CH 3 · CREW C</td>
+        </tr>
+        <tr>
+          <td class="band">Samuel Nalangira Trio</td>
+          <td>4</td>
+          <td class="loadin">3:00 PM</td>
+          <td class="set">4:30 PM</td>
+          <td class="dur">45 min</td>
+          <td class="addr"><a target="_blank" href="https://www.google.com/maps/place/1245+Wilson+Ave,+Goshen,+IN+46526">1245 Wilson Ave ↗</a><br><span style="color:#888">Ashley &amp; Jordan Swartzendruber</span></td>
+          <td class="crew a">CH 1 · CREW A</td>
+        </tr>
+        <tr>
+          <td class="band">Joe Baughman &amp; the Righteous Few</td>
+          <td>5</td>
+          <td class="loadin">3:55 PM</td>
+          <td class="set">5:25 PM</td>
+          <td class="dur">45 min</td>
+          <td class="addr"><a target="_blank" href="https://www.google.com/maps/place/212+Murray+St,+Goshen,+IN+46526">212 Murray St ↗</a><br><span style="color:#888">Jerry &amp; Alma Lapp</span></td>
+          <td class="crew b">CH 2 · CREW B</td>
+        </tr>
+        <tr>
+          <td class="band">Elisabeth Pixley-Fink Band</td>
+          <td>6</td>
+          <td class="loadin">4:45 PM</td>
+          <td class="set">6:15 PM</td>
+          <td class="dur">50 min</td>
+          <td class="addr"><a target="_blank" href="https://www.google.com/maps/place/212+W+Jackson+St,+Goshen,+IN+46526">212 W Jackson St ↗</a><br><span style="color:#888">Jeremy &amp; Maija Stutsman</span></td>
+          <td class="crew c">CH 3 · CREW C</td>
+        </tr>
+        <tr>
+          <td class="band">Jordan Hamilton Trio</td>
+          <td>7</td>
+          <td class="loadin">5:40 PM</td>
+          <td class="set">7:10 PM</td>
+          <td class="dur">50 min</td>
+          <td class="addr"><a target="_blank" href="https://www.google.com/maps/place/111+Canal+St,+Goshen,+IN+46526">111 Canal St ↗</a><br><span style="color:#888">Evan Bontrager</span></td>
+          <td class="crew a">CH 1 · CREW A</td>
+        </tr>
+        <tr>
+          <td class="band">Go Rounds</td>
+          <td>8</td>
+          <td class="loadin">6:35 PM</td>
+          <td class="set">8:05 PM</td>
+          <td class="dur">55 min</td>
+          <td class="addr"><a target="_blank" href="https://www.google.com/maps/place/105+Canal+St,+Goshen,+IN+46526">105 Canal St ↗</a><br><span style="color:#888">Scott Lehman (also Green Room)</span></td>
+          <td class="crew b">CH 2 · CREW B</td>
+        </tr>
+        <tr class="headliner">
+          <td class="band">Kansas Bible Company ★</td>
+          <td>6</td>
+          <td class="loadin">7:45 PM</td>
+          <td class="set">9:15 PM</td>
+          <td class="dur">75 min</td>
+          <td class="addr"><a target="_blank" href="https://www.google.com/maps/place/212+W+Jackson+St,+Goshen,+IN+46526">212 W Jackson St ↗</a><br><span style="color:#888">Jeremy &amp; Maija Stutsman (same as EPF)</span></td>
+          <td class="crew c">CH 3 · CREW C</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="grid-two">
+      <div class="card provided">
+        <h3>We Provide (River Stages)</h3>
+        <ul>
+          <li>PA (2 tops + sub) and side-stage mix position</li>
+          <li>Mixer, snake, cables to mic positions</li>
+          <li>Vocal mics + drum mics + instrument mics + DIs per your input list</li>
+          <li>Wedge monitors per your input list</li>
+          <li>Host site provides power — sometimes limited. If you have an especially power-hungry amp, please let us know.</li>
+        </ul>
+      </div>
+      <div class="card byo">
+        <h3>You Bring (River Stages)</h3>
+        <ul>
+          <li>Your instruments — including drum kit, bass amp, guitar amp</li>
+          <li>Pedalboard, instrument cables to your own rig</li>
+          <li>Drum hardware (stands, throne, cymbals, sticks)</li>
+          <li>Strings, batteries, anything personal</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="park"><span class="pip"></span>Park Stage — load-in is 30 min before the previous band ends</h2>
+    <div class="section-sub">Stationary stage in Goshen City Park · backlined drum kit + bass cab + electric gtr cab(s) stay set up all day. Changeovers are tight — be standing beside the stage with all your gear ready to walk on the moment the previous band ends.</div>
+    <table>
+      <thead>
+        <tr>
+          <th>Band</th>
+          <th>Slot</th>
+          <th>Load-In</th>
+          <th>Set Start</th>
+          <th>Set Length</th>
+          <th>Notes</th>
+          <th>Crew Ch.</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="first-band">
+          <td class="band">Jonathan Reuel &amp; Chris Freeman and Friends</td>
+          <td>1</td>
+          <td class="loadin">11:15 AM</td>
+          <td class="set">12:45 PM</td>
+          <td class="dur">80 min</td>
+          <td>First Park act — 90 min ahead to soundcheck</td>
+          <td class="crew park">CH 4 · PARK</td>
+        </tr>
+        <tr>
+          <td class="band">Lost Luggage</td>
+          <td>2</td>
+          <td class="loadin">1:35 PM</td>
+          <td class="set">2:15 PM</td>
+          <td class="dur">65 min</td>
+          <td>Bring vibraphone; we mic w/ OH condensers + sax clip-on</td>
+          <td class="crew park">CH 4 · PARK</td>
+        </tr>
+        <tr>
+          <td class="band">Imformal</td>
+          <td>3</td>
+          <td class="loadin">2:50 PM</td>
+          <td class="set">3:30 PM</td>
+          <td class="dur">90 min</td>
+          <td>1× ¼″ in + 1 mic. (Also playing roving sets from bridge / put-in starting ~1 PM.)</td>
+          <td class="crew park">CH 4 · PARK</td>
+        </tr>
+        <tr>
+          <td class="band">B.A.R. Trio</td>
+          <td>4</td>
+          <td class="loadin">4:30 PM</td>
+          <td class="set">5:15 PM</td>
+          <td class="dur">50 min</td>
+          <td>Drums + bass DI + 2× guitar DIs</td>
+          <td class="crew park">CH 4 · PARK</td>
+        </tr>
+        <tr>
+          <td class="band">Hip-Hop Hour — Jimmy Nimbus w/ Lederach tha Ruler, Bigelow T and the Reng</td>
+          <td>5</td>
+          <td class="loadin">5:35 PM</td>
+          <td class="set">6:15 PM</td>
+          <td class="dur">55 min</td>
+          <td>No live drums — DJ + multiple vocal mics</td>
+          <td class="crew park">CH 4 · PARK</td>
+        </tr>
+        <tr>
+          <td class="band">Oyarsa</td>
+          <td>6</td>
+          <td class="loadin">6:40 PM</td>
+          <td class="set">7:25 PM</td>
+          <td class="dur">50 min</td>
+          <td>All-amps: bass cab mic'd + 2× electric cab mics, no DIs</td>
+          <td class="crew park">CH 4 · PARK</td>
+        </tr>
+        <tr>
+          <td class="band">Backspacer</td>
+          <td>7</td>
+          <td class="loadin">7:45 PM</td>
+          <td class="set">8:30 PM</td>
+          <td class="dur">50 min</td>
+          <td>Last set of the night — bass + 2× gtr direct from modelers</td>
+          <td class="crew park">CH 4 · PARK</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="grid-two">
+      <div class="card provided">
+        <h3>We Provide (Park Stage)</h3>
+        <ul>
+          <li>PA, mixer, mics, DIs, monitors — full audio</li>
+          <li><strong>Backlined drum kit</strong> (K + S + 3 toms standard)</li>
+          <li><strong>Bass cab</strong> on stage all day</li>
+          <li><strong>Electric guitar cab(s)</strong> on stage all day</li>
+          <li>Power, lighting, stage</li>
+        </ul>
+      </div>
+      <div class="card byo">
+        <h3>You Bring (Park Stage)</h3>
+        <ul>
+          <li>Your instrument(s): bass, guitar, keys, horns, drum sticks</li>
+          <li>Pedalboard, instrument cables to your rig</li>
+          <li>Strings, reeds, batteries, anything personal</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    Float Fest 2026 · prepared by EAPro · v1 · please flag any errors to your booker.
+  </footer>
+
+</div>
+
+<script>
+  // For mobile card layout: copy each thead label onto matching td as data-label.
+  document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('table').forEach(function (tbl) {
+      var headers = [].slice.call(tbl.querySelectorAll('thead th'))
+                       .map(function (th) { return th.textContent.trim(); });
+      tbl.querySelectorAll('tbody tr').forEach(function (tr) {
+        tr.querySelectorAll('td').forEach(function (td, i) {
+          if (headers[i] && !td.hasAttribute('data-label')) {
+            td.setAttribute('data-label', headers[i]);
+          }
+        });
+      });
+    });
+  });
+</script>
+
+</body>
+</html>
